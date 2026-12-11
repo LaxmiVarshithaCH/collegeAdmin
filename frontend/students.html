@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students | College Admin</title>
+    <link rel="stylesheet" href="style/style.css">
+  </head>
+  <body data-page="students">
+    <header class="app-header">
+      <a class="app-brand" href="students.html"><span>CA</span> College Admin</a>
+      <nav aria-label="Primary navigation">
+        <a class="active" href="students.html">Students</a>
+        <a href="faculty.html">Faculty</a>
+      </nav>
+      <button class="text-button" data-logout>Sign out</button>
+    </header>
+    <main class="app-main">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">Academic records</p>
+          <h1>Students</h1>
+          <p>View, add, update, and remove student information.</p>
+        </div>
+        <button id="add-record" class="primary-button compact">Add student</button>
+      </section>
+      <section class="panel">
+        <div class="toolbar">
+          <label class="search-field" for="search">
+            <span>Search</span>
+            <input id="search" type="search" placeholder="Search by ID, name, course, or status">
+          </label>
+          <span id="loading" class="loading" hidden>Loading records...</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="table-head"></tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <dialog id="record-dialog">
+      <form id="record-form" method="dialog">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">Student record</p><h2 id="dialog-title">Add Student</h2></div>
+          <button class="close-button" type="button" id="cancel-button" aria-label="Close">&times;</button>
+        </div>
+        <div id="form-message" class="message" role="alert" hidden></div>
+        <div class="form-grid">
+          <label>Student ID<input name="studentId" minlength="4" maxlength="20" pattern="[A-Za-z0-9-]+" required></label>
+          <label>Full name<input name="name" minlength="2" maxlength="80" required></label>
+          <label>Email<input name="email" type="email" required></label>
+          <label>Phone<input name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label>
+          <label>Course<select name="course" required><option value="">Select course</option><option>B.Tech</option><option>BCA</option><option>B.Sc</option><option>B.Com</option><option>M.Tech</option><option>MCA</option><option>M.Sc</option><option>MBA</option></select></label>
+          <label>Year<select name="year" required><option value="">Select year</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+          <label>Semester<select name="semester" required><option value="">Select semester</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
+          <label>Gender<select name="gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+          <label>Status<select name="status" required><option>Active</option><option>Inactive</option><option>Graduated</option></select></label>
+          <label class="full-width">Address<textarea name="address" minlength="5" maxlength="250" rows="3" required></textarea></label>
+        </div>
+        <div class="dialog-actions"><button class="secondary-button" type="button" id="cancel-button-secondary">Cancel</button><button id="submit-button" class="primary-button" type="submit">Add Student</button></div>
+      </form>
+    </dialog>
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/management.js"></script>
+  </body>
+</html>

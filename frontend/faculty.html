@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty | College Admin</title>
+    <link rel="stylesheet" href="style/style.css">
+  </head>
+  <body data-page="faculty">
+    <header class="app-header">
+      <a class="app-brand" href="students.html"><span>CA</span> College Admin</a>
+      <nav aria-label="Primary navigation">
+        <a href="students.html">Students</a>
+        <a class="active" href="faculty.html">Faculty</a>
+      </nav>
+      <button class="text-button" data-logout>Sign out</button>
+    </header>
+    <main class="app-main">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">Staff directory</p>
+          <h1>Faculty</h1>
+          <p>View, add, update, and remove faculty information.</p>
+        </div>
+        <button id="add-record" class="primary-button compact">Add faculty</button>
+      </section>
+      <section class="panel">
+        <div class="toolbar">
+          <label class="search-field" for="search">
+            <span>Search</span>
+            <input id="search" type="search" placeholder="Search by ID, name, department, or status">
+          </label>
+          <span id="loading" class="loading" hidden>Loading records...</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="table-head"></tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <dialog id="record-dialog">
+      <form id="record-form" method="dialog">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">Faculty record</p><h2 id="dialog-title">Add Faculty</h2></div>
+          <button class="close-button" type="button" id="cancel-button" aria-label="Close">&times;</button>
+        </div>
+        <div id="form-message" class="message" role="alert" hidden></div>
+        <div class="form-grid">
+          <label>Faculty ID<input name="facultyId" minlength="4" maxlength="20" pattern="[A-Za-z0-9-]+" required></label>
+          <label>Full name<input name="name" minlength="2" maxlength="80" required></label>
+          <label>Email<input name="email" type="email" required></label>
+          <label>Phone<input name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label>
+          <label>Department<select name="department" required><option value="">Select department</option><option>CSE</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option><option>MBA</option><option>Science</option><option>Humanities</option></select></label>
+          <label>Designation<select name="designation" required><option value="">Select designation</option><option>Professor</option><option>Associate Professor</option><option>Assistant Professor</option><option>Lecturer</option></select></label>
+          <label>Qualification<input name="qualification" minlength="2" maxlength="100" required></label>
+          <label>Experience (years)<input name="experienceYears" type="number" min="0" max="50" step="1" required></label>
+          <label>Joining date<input name="joiningDate" type="date" required></label>
+          <label>Status<select name="status" required><option>Active</option><option>On Leave</option><option>Retired</option></select></label>
+        </div>
+        <div class="dialog-actions"><button class="secondary-button" type="button" id="cancel-button-secondary">Cancel</button><button id="submit-button" class="primary-button" type="submit">Add Faculty</button></div>
+      </form>
+    </dialog>
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/management.js"></script>
+  </body>
+</html>
